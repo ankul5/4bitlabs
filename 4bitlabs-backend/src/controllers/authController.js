@@ -2,8 +2,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const { pool } = require('../config/database');
 
-const ADMIN_USERNAMES = ['ankul@4bit', 'aman@4bit', 'devraj@4bit', 'lokesh@4bit', 'rohit@4bit'];
-const ADMIN_PASSWORD = 'REDACTED';
+// Set both in .env. While either one is empty, admin login is switched off.
+const ADMIN_USERNAMES = (process.env.ADMIN_USERNAMES || '').split(',').map((u) => u.trim().toLowerCase()).filter(Boolean);
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
 
 /**
  * POST /api/v1/auth/login

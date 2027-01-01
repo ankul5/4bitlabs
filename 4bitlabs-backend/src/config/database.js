@@ -1,10 +1,17 @@
+require('dotenv').config();
 const { createClient } = require('@supabase/supabase-js');
 
 // ─── Supabase Config ──────────────────────────────────────────────────────────
-const SUPABASE_URL = 'https://wkyqxhoqukhliljbvcbc.supabase.co';
-const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndreXF4aG9xdWtobGlsamJ2Y2JjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwODYyMTQsImV4cCI6MjA5MTY2MjIxNH0.m6WffVzVXWBVJ4G8YQx02kfjMLyrc59sCa78pM3yxPM';
+// exec_sql() can run any SQL, so only the server may call it: use the service_role key here,
+// never the anon key, and never ship this key in the app.
+const SUPABASE_URL = process.env.SUPABASE_URL;
+const SUPABASE_SERVICE_ROLE_KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
-const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+if (!SUPABASE_URL || !SUPABASE_SERVICE_ROLE_KEY) {
+  throw new Error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in .env (see .env.example).');
+}
+
+const supabase = createClient(SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 
 // ─── pool.query() wrapper — same API as node-postgres ─────────────────────────
 // All controllers use: const { rows } = await pool.query(sql, params)
