@@ -1,49 +1,80 @@
-# 4Bit Labs — EdTech Platform
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/banner-dark.svg">
+    <img alt="4Bit Labs: robotics lessons, code files and wiring plans for every school" src="docs/images/banner-light.svg" width="100%">
+  </picture>
+</p>
 
-4Bit Labs is a comprehensive, production-ready educational technology platform featuring a robust Node.js backend and a React Native mobile application. Built using a true monorepo strategy, this project handles everything from user administration and AI-driven quizzes to real-time leaderboards and course progress tracking.
+<p align="center">
+  A mobile app for robotics labs in schools. Admins share <b>videos, code files and connection plans</b>, and students see what belongs to their school.
+</p>
 
-## Architecture & Repositories
+<p align="center">
+  <a href="4bit-labs-app"><img alt="app: Expo 54" src="https://img.shields.io/badge/app-Expo%2054-f59e0b?style=flat-square&labelColor=15171a&logo=expo&logoColor=white"></a>
+  <a href="4bitlabs-backend"><img alt="backend: Express 5" src="https://img.shields.io/badge/backend-Express%205-f59e0b?style=flat-square&labelColor=15171a&logo=express&logoColor=white"></a>
+  <img alt="database: Supabase" src="https://img.shields.io/badge/database-Supabase-f59e0b?style=flat-square&labelColor=15171a&logo=supabase&logoColor=white">
+  <a href="LICENSE"><img alt="license: MIT" src="https://img.shields.io/badge/license-MIT-f59e0b?style=flat-square&labelColor=15171a"></a>
+</p>
 
-This project is organized into two primary subsystems located in their respective folders:
+<p align="center">
+  <a href="#features"><b>Features</b></a> &nbsp;·&nbsp;
+  <a href="#how-it-works"><b>How it works</b></a> &nbsp;·&nbsp;
+  <a href="#quick-start"><b>Setup</b></a>
+</p>
 
-* **[4bit-labs-app](./4bit-labs-app)** — The React Native (Expo) frontend for student interactions.
-* **[4bitlabs-backend](./4bitlabs-backend)** — The Node.js/Express backend powering the API, DB, and Real-Time sockets.
+## Features
 
-## Global Tech Stack
+| Students | Admins |
+|---|---|
+| Sign up under their school | Add and edit schools |
+| Watch lesson videos | Approve and manage students |
+| Open code files for each project | Publish videos, code files and connection plans |
+| Follow connection plans for the wiring | Post announcements |
+| Read announcements | See totals on an overview screen |
 
-*   **Frontend**: React Native, Expo, React Navigation, Axios
-*   **Backend**: Node.js, Express.js
-*   **Database**: MongoDB (Mongoose ORM)
-*   **Identity & Auth**: Firebase Authentication, Admin SDK, JSON Web Tokens (JWT)
-*   **Real-time Features**: Socket.IO
-*   **Storage & Media**: Cloudinary
-*   **Payment Gateway**: Razorpay
-*   **AI Integrations**: Google Gemini API
+Passwords are hashed with bcrypt, sessions use JWT, and the API limits how often each user can call it.
 
-## Getting Started
+## How it works
 
-To get the full stack up and running locally, follow these steps:
+```mermaid
+flowchart LR
+  S["Student screens"] --> A["React Native app"]
+  T["Admin screens"] --> A
+  A <-->|REST and JWT| B["Express API"]
+  B <--> D[("Supabase<br/>Postgres")]
+```
 
-### 1. Start the Backend
-Navigate to the backend directory, ensure you have your `.env` configured properly (following `4bitlabs-backend/README.md`), and start the server:
+## Quick start
+
+**Backend**
+
 ```bash
-cd 4bitlabs-backend
+git clone https://github.com/ankul5/4bitlabs.git
+cd 4bitlabs/4bitlabs-backend
 npm install
+cp .env.example .env   # then fill in your values
 npm run dev
 ```
 
-### 2. Configure Local Network
-If testing on a physical mobile device, locate your machine's current local IPv4 address (e.g. `10.x.x.x` via `ipconfig`) and update `API_BASE_URL` in `4bit-labs-app/src/services/api.js`.
+**App**
 
-### 3. Start the Frontend
-Navigate to the frontend directory and start the Expo dev server:
 ```bash
 cd 4bit-labs-app
 npm install
-npx expo start --clear
+npx expo start
 ```
 
-## Security & Best Practices
-- **Security Contexts:** Double-layered security is implemented taking advantage of both Firebase ID tokens for the initial handshake and custom short-lived JWTs for subsequent backend authorization.
-- **Role-Based Access Control:** Routes and privileges differ between `student`, `teacher`, `school_admin` and `super_admin`.
-- **Environment Exclusions:** API keys, certificates (`bit-labs-app-firebase-adminsdk-fbsvc-*.json`), and environment variables (`.env`) are explicitly ignored via `.gitignore` and must be securely configured per deployment.
+To use your own backend, change the address in `4bit-labs-app/src/services/api.js`. The [backend README](4bitlabs-backend/README.md) explains the database and lists the API routes.
+
+## Project structure
+
+| Folder | Contents |
+|---|---|
+| [`4bit-labs-app/`](4bit-labs-app) | React Native app for students and admins |
+| [`4bitlabs-backend/`](4bitlabs-backend) | Express API and database schema |
+
+## Status
+
+**Finished.** This project isn't being developed any more.
+
+Released under the [MIT License](LICENSE).
